@@ -28,10 +28,13 @@ jobs:
         run: flutter create --platforms=android --project-name zadelma --org com.zadelma.app .
 
       - name: Set App Label to ZADELMA
-        run: sed -i 's/android:label="zadelma"/android:label="ZADELMA" android:usesCleartextTraffic="true"/g' android/app/src/main/AndroidManifest.xml
+        run: sed -i 's/android:label="zadelma"/android:label="ZADELMA"/g' android/app/src/main/AndroidManifest.xml
 
       - name: Install Dependencies
         run: flutter pub get
+
+      - name: Generate App Launcher Icon
+        run: dart run flutter_launcher_icons
 
       - name: Build Release APK
         run: flutter build apk --release --split-per-abi
